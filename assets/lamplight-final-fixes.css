@@ -1,0 +1,128 @@
+/* The Lamplight — responsive carousel repair.
+   Mobirise slider5 uses 70%-width cards and large mobile margins,
+   causing the next card to be clipped and the visible card to be too narrow.
+   This override affects ONLY the Beyond the Bookshelves carousel on mobile.
+   It retains the desktop layout and original Embla JS controls. */
+@media (max-width: 768px) {
+  #slider5-b .embla {
+    padding-bottom: 4.25rem; /* room for visible mobile navigation buttons */
+  }
+  #slider5-b .embla__viewport {
+    overflow: hidden;
+    width: 100%;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  #slider5-b .embla__container {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  #slider5-b .embla__container .embla__slide,
+  #slider5-b .embla__container .embla__slide:first-child,
+  #slider5-b .embla__container .embla__slide:last-child {
+    flex: 0 0 100%;
+    min-width: 100%;
+    max-width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 0 0.875rem;
+    box-sizing: border-box;
+  }
+  #slider5-b .slide-content {
+    width: 100%;
+    min-width: 0;
+  }
+  #slider5-b .embla__button {
+    display: flex;
+    top: auto;
+    bottom: 0.25rem;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    font-size: 19px;
+    border-width: 1px;
+    background-color: #f8eedc;
+    color: #30473a;
+    border-color: #f8eedc;
+  }
+  #slider5-b .embla__button:disabled {
+    display: flex;
+    opacity: 0.35;
+    cursor: default;
+  }
+  /* Plain typographic arrows avoid relying on an icon font on mobile. */
+  #slider5-b .embla__button > .mobi-mbri {
+    display: none;
+  }
+  #slider5-b .embla__button::after {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+  }
+  #slider5-b .embla__button--prev::after {
+    content: "\2039";
+  }
+  #slider5-b .embla__button--next::after {
+    content: "\203A";
+  }
+  #slider5-b .embla__button.embla__button--prev {
+    left: calc(50% - 51px);
+    right: auto;
+    margin: 0;
+  }
+  #slider5-b .embla__button.embla__button--next {
+    right: calc(50% - 51px);
+    left: auto;
+    margin: 0;
+  }
+}
+
+/* Prevent the very small document-level horizontal overflow present
+   in both Mobirise exports (about 12–16 px in browser tests).
+   This does not disable Embla's internal carousel navigation. */
+html {
+  overflow-x: clip !important;
+  overscroll-behavior-x: none;
+}
+
+/* The Lamplight — compact illustrative Cluj-Napoca Google Maps embed.
+   Mobirise fixes the map wrapper at 30rem; the iframe is 100% tall.
+   Adjust the wrapper, preserving the existing responsive container width. */
+#map2-l .google-map {
+  height: 300px !important;
+}
+@media (max-width: 768px) {
+  #map2-l .google-map {
+    height: 250px !important;
+  }
+}
+
+/* The Lamplight — final colour consistency polish.
+   Only text in the menu, experience carousel and contact cards is changed.
+   This preserves the existing section backgrounds, imagery, typography, and
+   functional controls (including the carousel, gallery and map). */
+
+/* Signature menu: espresso descriptions on white cards. */
+#features3-8 .item-content .mbr-text {
+  color: #4e453e;
+}
+
+/* Beyond the Bookshelves: forest-green titles, espresso descriptions. */
+#slider5-b .slide-content .item-title {
+  color: #30473a;
+}
+#slider5-b .slide-content .mbr-text {
+  color: #4e453e;
+}
+
+/* Visit The Lamplight: green headings, espresso details. */
+#contacts2-d .text-wrapper .card-title {
+  color: #30473a;
+}
+#contacts2-d .text-wrapper .mbr-text {
+  color: #4e453e;
+}
+/* The linked city name is still visibly a link, but matches our palette. */
+#contacts2-d .text-wrapper .mbr-text a.text-primary {
+  color: #30473a !important;
+}
