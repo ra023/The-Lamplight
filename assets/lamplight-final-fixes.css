@@ -126,15 +126,3 @@ html {
 #contacts2-d .text-wrapper .mbr-text a.text-primary {
   color: #30473a !important;
 }
-
-
-/* Performance pass follow-up — preserve Mobirise's original responsive
-   image proportions after adding intrinsic width/height attributes.
-   Without height:auto, the HTML height attribute fixes the hero at 809px
-   tall on narrow screens, pushing the heading below the first viewport.
-   Carousel cards deliberately retain their existing 200px crop. */
-#header14-6 .image-wrapper img,
-#features3-8 img,
-#gallery4-9 img {
-  height: auto;
-}
